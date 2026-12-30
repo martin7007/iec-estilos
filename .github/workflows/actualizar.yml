@@ -19,11 +19,14 @@ jobs:
           curl -fsS --retry 3 https://iec-miencuentro.web.app/estilos.css -o /tmp/estilos.css
           node extraer.mjs /tmp/estilos.css encuentro.css
           node revisar.mjs
-          if git diff --quiet; then echo 'Sin cambios'; exit 0; fi
-          awk -F. '{print $1"."$2"."$3+1}' VERSION > /tmp/v && cp /tmp/v VERSION
-          v="v$(cat VERSION)"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git commit -am "Estilos de Mi Encuentro $v"
-          git tag "$v"
-          git push origin HEAD "$v"
+          if git diff --quiet; then
+            echo 'Sin cambios'
+          else
+            awk -F. '{print $1"."$2"."$3+1}' VERSION > /tmp/v && cp /tmp/v VERSION
+            git commit -am "Estilos de Mi Encuentro v$(cat VERSION)"
+            git push origin HEAD
+          fi
+          v="v$(cat VERSION)"
+          if ! git ls-remote --exit-code --tags origin "refs/tags/$v" >/dev/null; then git tag -f "$v"; git push origin "refs/tags/$v"; fi
