@@ -1,0 +1,29 @@
+# Cada día mira los estilos publicados de Mi Encuentro. Si cambió algo compartido, lo guarda acá con una versión nueva.
+# No usa claves: la hoja de estilos de la app es pública.
+name: actualizar
+on:
+  schedule: [{ cron: '23 9 * * *' }]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: actualizar
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: |
+          curl -fsS --retry 3 https://iec-miencuentro.web.app/estilos.css -o /tmp/estilos.css
+          node extraer.mjs /tmp/estilos.css encuentro.css
+          node revisar.mjs
+          if git diff --quiet; then echo 'Sin cambios'; exit 0; fi
+          awk -F. '{print $1"."$2"."$3+1}' VERSION > /tmp/v && cp /tmp/v VERSION
+          v="v$(cat VERSION)"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -am "Estilos de Mi Encuentro $v"
+          git tag "$v"
+          git push origin HEAD "$v"

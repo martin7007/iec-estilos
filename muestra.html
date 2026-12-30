@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muestra de estilos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="encuentro.css">
+<link rel="stylesheet" href="complementos.css">
+</head>
+<!-- Todos los datos son inventados. -->
+<body class="con-nav">
+<div id="app">
+<div class="top-fija"><div class="marca"><span class="marca-n"><img src="cruz.png" alt=""><span class="apd">Mi Encuentro<span class="ap-abj">Finanzas</span></span></span></div></div>
+<header class="top top-titulo"><div><small>Marzo 2030</small><h1>Movimientos</h1></div></header>
+<main class="cuerpo">
+<div class="hkpis">
+<div class="kpi"><small>Ingresos</small><b class="importe">$ 1.250.000</b><i>Mes completo</i></div>
+<div class="kpi"><small>Egresos</small><b class="importe">$ 940.500</b><i>18 comprobantes</i></div>
+<div class="kpi"><small>Saldo</small><b class="importe">$ 309.500</b><i class="up">Conciliado</i></div>
+<div class="kpi"><small>Por aprobar</small><b>3</b><i class="dn">El más viejo, de hace 4 días</i></div>
+</div>
+<div class="pe-tabs" role="tablist"><button class="on" role="tab" aria-selected="true">Todos <b>24</b></button><button role="tab" aria-selected="false">Por aprobar <b>3</b></button><button role="tab" aria-selected="false">Anulados</button></div>
+<div class="barra-acciones"><div class="seg" role="group" aria-label="Tipo"><button class="on" aria-pressed="true">Todo</button><button aria-pressed="false">Ingresos</button><button aria-pressed="false">Egresos</button></div>
+<button class="hbtn empuja" type="button">Exportar</button><button class="hbtn p" type="button" id="nuevo">Nuevo</button></div>
+<div class="tabla-caja"><table class="gcs-tabla"><thead><tr><th>Fecha</th><th>Concepto</th><th class="solo-compu">Estado</th><th class="importe">Importe</th></tr></thead>
+<tbody>
+<tr><td class="n">14/03</td><td>Alquiler del salón<small>Gastos fijos</small><span class="chip ok solo-cel">Aprobado</span></td><td class="solo-compu"><span class="chip ok">Aprobado</span></td><td class="importe">−$ 320.000,00</td></tr>
+<tr><td class="n">12/03</td><td>Equipo de sonido<small>Mantenimiento</small><span class="chip warn solo-cel">Por aprobar</span></td><td class="solo-compu"><span class="chip warn">Por aprobar</span></td><td class="importe">−$ 85.500,00</td></tr>
+<tr><td class="n">10/03</td><td>Ofrendas del domingo<small>Ingresos</small><span class="chip ok solo-cel">Aprobado</span></td><td class="solo-compu"><span class="chip ok">Aprobado</span></td><td class="importe">$ 410.000,00</td></tr>
+<tr><td class="n">08/03</td><td>Compra cargada dos veces<small>Insumos</small><span class="chip bad solo-cel">Anulado</span></td><td class="solo-compu"><span class="chip bad">Anulado</span></td><td class="importe anulado">−$ 12.000,00</td></tr>
+</tbody><tfoot><tr><td colspan="2">Neto, sin anulados</td><td class="solo-compu"></td><td class="importe">$ 4.500,00</td></tr></tfoot></table></div>
+<p class="aviso-tipo">Falta el comprobante de un movimiento. Sin comprobante no se puede aprobar.</p>
+<p class="lbl grp">Ficha y formulario</p>
+<div class="card"><dl class="kv"><dt>Cuenta</dt><dd>Caja general</dd><dt>Cargado</dt><dd>12/03/2030, 18:40</dd><dt>Importe</dt><dd>$ 85.500,00</dd></dl>
+<label class="campo"><span>Concepto</span><input value="Equipo de sonido"></label>
+<label class="campo"><span>Cuenta</span><select><option>Caja general</option></select></label>
+<div class="dos"><button class="btn sec" type="button">Cancelar</button><button class="btn" type="button">Guardar</button></div>
+<button class="btn peligro" type="button">Anular movimiento</button></div>
+</main>
+<nav class="secciones" aria-label="Secciones">
+<div class="sec-marca"><img src="cruz.png" alt=""><b><span class="apd">Mi Encuentro<span class="ap-abj">Finanzas</span></span></b></div>
+<div class="sec-lista">
+<a class="sec" href="#"><span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7"/><path d="M6 10v10h12V10"/><path d="M10 20v-5h4v5"/></svg></span><span>Inicio</span></a>
+<a class="sec" href="#" aria-current="page"><span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span>Movimientos</span></a>
+<a class="sec" href="#"><span class="sec-ic"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/></svg></span><span>Reportes</span></a>
+</div></nav>
+</div>
+<script>
+document.querySelector('#nuevo').addEventListener('click', () => {
+  const c = document.createElement('div'); c.className = 'capa';
+  c.innerHTML = '<div class="velo"></div><section class="panel centro sube" role="dialog" aria-modal="true" aria-labelledby="pt" tabindex="-1"><div class="hj-asa"></div><header class="panel-cab"><div><small>Movimientos</small><h2 id="pt">Nuevo egreso</h2></div><button class="ic" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="panel-cuerpo" style="gap:12px"><label class="campo"><span>Concepto</span><input></label><label class="campo"><span>Importe</span><input inputmode="decimal"></label><div class="dos"><button class="btn sec" type="button">Cancelar</button><button class="btn" type="button">Guardar</button></div></div></section>';
+  const cerrar = () => { c.remove(); document.body.classList.remove('con-panel'); document.querySelector('#nuevo').focus(); };
+  c.querySelectorAll('.velo,.ic,.btn').forEach(b => b.addEventListener('click', cerrar));
+  c.addEventListener('keydown', e => { if (e.key === 'Escape') cerrar(); });
+  document.body.classList.add('con-panel'); document.querySelector('#app').append(c); c.querySelector('.panel').focus();
+});
+</script>
+</body></html>

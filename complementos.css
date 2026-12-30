@@ -1,0 +1,18 @@
+/* Lo que hace falta para mostrar plata y Mi Encuentro no tiene. Se edita a mano. */
+.gcs-tabla th{padding:8px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:700}
+.gcs-tabla .importe{text-align:right}
+.gcs-tabla tfoot td{font-weight:700;background:var(--surf);border-bottom:0}
+.importe{font-variant-numeric:tabular-nums;white-space:nowrap}
+.importe.negativo{color:var(--bad)}
+.tabla-caja{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+.barra-acciones{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.empuja{margin-left:auto}
+@media (min-width:1024px){.hkpis{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}}
+.solo-cel{display:none}
+@media (max-width:599px){
+  .kpi b.importe{font-size:19px;font-stretch:112%}
+  .solo-compu{display:none!important}
+  .solo-cel{display:inline-block}
+  .gcs-tabla td .chip.solo-cel{margin-top:4px}
+}
+.importe.anulado{color:var(--mute);text-decoration:line-through}
